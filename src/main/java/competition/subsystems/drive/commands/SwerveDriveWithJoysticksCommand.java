@@ -94,6 +94,10 @@ public class SwerveDriveWithJoysticksCommand extends BaseCommand {
             rotationIntent *= overallTurningPowerScale.get();
         }
 
+        double powerScale = oi.getDrivePowerScale();
+        translationIntent = translationIntent.scale(powerScale);
+        rotationIntent *= powerScale;
+
         // Field oriented drive will process the actual swerve movements for us
         drive.fieldOrientedDrive(
                 translationIntent,

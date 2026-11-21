@@ -19,6 +19,7 @@ import competition.auto.vision.ShootFromTrenchThenMoveToNeutralCommand;
 import competition.command_groups.HopperAndIntakeCommandGroup;
 import competition.command_groups.HopperAndIntakeEjectCommandGroup;
 import competition.command_groups.IntakeSlowlyAndFireWhenReady;
+import competition.command_groups.PrepareAndFireFromNearCommandGroup;
 import competition.command_groups.PrepareToShootCommandGroup;
 import competition.simulation.commands.ResetSimulatedPoseCommand;
 import competition.subsystems.collector_intake.commands.CollectorEjectCommand;
@@ -169,24 +170,19 @@ public class OperatorCommandMap {
                                   HopperAndIntakeEjectCommandGroup ejectCommand,
                                   IntakeDeployExtendCommand intakeDeployExtendCommand,
                                   IntakeDeployRetractCommand intakeDeployRetractCommand,
-                                  IntakeSlowlyAndFireWhenReady intakeSlowlyAndFireWhenReady,
-                                  Provider<PrepareToShootCommandGroup> prepareToShootCommand) {
-        var prepareToShootNear = prepareToShootCommand.get()
-                .setPresetLocation(TrajectoriesCalculation.PresetShootingDistance.NEAR);
-
+                                  PrepareAndFireFromNearCommandGroup prepareAndFireFromNear) {
         operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.Start).onTrue(resetHeading);
         operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.LeftBumper)
                 .whileTrue(intakeDeployExtendCommand);
         operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.RightBumper)
-                .whileTrue(intakeDeployRetractCommand);
-        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.A)
-                .whileTrue(prepareToShootNear);
-        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.X)
-                .whileTrue(ejectCommand);
-        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.Y)
                 .whileTrue(intakeCommand);
-        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.B)
-                .whileTrue(intakeSlowlyAndFireWhenReady);
+        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.A)
+                .whileTrue(prepareAndFireFromNear);
+
+        // Unjam controls need Back held too, so a fidgeting guest can't trigger them by accident.
+        var unjamChord = operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.Back);
+        operatorInterface.demoGamepad.getPovIfAvailable(0).and(unjamChord).whileTrue(intakeDeployRetractCommand);
+        operatorInterface.demoGamepad.getPovIfAvailable(180).and(unjamChord).whileTrue(ejectCommand);
     }
 
     @Inject

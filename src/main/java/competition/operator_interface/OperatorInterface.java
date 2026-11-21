@@ -23,7 +23,7 @@ public class OperatorInterface {
 
     final DoubleProperty driverDeadband;
     final DoubleProperty operatorDeadband;
-    final DoubleProperty demoDeadband;
+    final DoubleProperty demoDrivePowerScale;
 
     @Inject
     public OperatorInterface(XXboxControllerFactory controllerFactory, RobotAssertionManager assertionManager,
@@ -48,7 +48,7 @@ public class OperatorInterface {
         pf.setDefaultLevel(Property.PropertyLevel.Debug);
         driverDeadband = pf.createPersistentProperty("Driver Deadband", 0.12);
         operatorDeadband = pf.createPersistentProperty("Operator Deadband", 0.15);
-        demoDeadband = pf.createPersistentProperty("Demo Deadband", 0.15);
+        demoDrivePowerScale = pf.createPersistentProperty("Demo Drive Power Scale", 0.4);
     }
 
     public double getDriverGamepadTypicalDeadband() {
@@ -59,14 +59,20 @@ public class OperatorInterface {
         return operatorDeadband.get();
     }
 
+    private static boolean isDriving(XXboxController gamepad) {
+        return gamepad.getLeftVector().getNorm() > 0.15
+                || gamepad.getRightVector().getNorm() > 0.15
+                || gamepad.getLeftTrigger() > 0.05
+                || gamepad.getRightTrigger() > 0.05;
+    }
+
     public XXboxController getActiveDriveGamepad() {
-        if (driverGamepad.getLeftVector().getNorm() > 0.15
-                || driverGamepad.getRightVector().getNorm() > 0.15
-                || driverGamepad.getLeftTrigger() > 0.05
-                || driverGamepad.getRightTrigger() > 0.05) {
-            return driverGamepad;
-        }
-        return demoGamepad;
+        return isDriving(driverGamepad) ? driverGamepad : demoGamepad;
+    }
+
+    // Only while the demo gamepad is in use, so heading hold keeps full power when nobody is driving.
+    public double getDrivePowerScale() {
+        return !isDriving(driverGamepad) && isDriving(demoGamepad) ? demoDrivePowerScale.get() : 1.0;
     }
 
     public void periodic() {
