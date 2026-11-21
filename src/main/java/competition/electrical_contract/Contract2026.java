@@ -61,6 +61,11 @@ public class Contract2026 extends GeneralContract {
     }
 
     @Override
+    protected CANBusId getMechanismCanBus() {
+        return CANBusId.RIO;
+    }
+
+    @Override
     public boolean isDriveReady() { return true; }
 
     @Override
