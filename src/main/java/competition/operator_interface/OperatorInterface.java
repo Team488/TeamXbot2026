@@ -70,7 +70,6 @@ public class OperatorInterface {
         return isDriving(driverGamepad) ? driverGamepad : demoGamepad;
     }
 
-    // Only while the demo gamepad is in use, so heading hold keeps full power when nobody is driving.
     public double getDrivePowerScale() {
         return !isDriving(driverGamepad) && isDriving(demoGamepad) ? demoDrivePowerScale.get() : 1.0;
     }
