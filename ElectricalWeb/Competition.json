@@ -2,8 +2,8 @@
   "source" : "competition.electrical_contract.Contract2026",
   "contractName" : "Competition",
   "robotName" : "2026 Competition",
-  "gitSha" : "1429902b53bf2950f795fb8a8158b29c8c96e033",
-  "generatedAt" : "2026-10-31T23:53:24.209723800Z",
+  "gitSha" : "0516d3f5b0dcb35812cd3a23a3172612ca6e2735",
+  "generatedAt" : "2026-12-01T14:14:34.964503Z",
   "canDevices" : [ {
     "name" : "DriveSubsystem/RearRightDrive/Drive",
     "bus" : "Canivore",
@@ -247,7 +247,7 @@
     "PDH23" : [ "Pigeon" ]
   },
   "powerSources" : {
-    "NONE" : [ "EthernetSwitch", "FrontOrangePi", "BackOrangePi", "Orin_Nano" ],
+    "NONE" : [ "BackOrangePi", "Orin_Nano", "EthernetSwitch", "FrontOrangePi" ],
     "PDH00" : [ "DriveSubsystem/RearRightDrive/Drive" ],
     "PDH01" : [ "DriveSubsystem/RearRightDrive/Steering" ],
     "PDH02" : [ "ShooterLeftMotor" ],

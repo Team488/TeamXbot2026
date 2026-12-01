@@ -2,8 +2,8 @@
   "source" : "competition.electrical_contract.Contract2023",
   "contractName" : "2023",
   "robotName" : "2023 Robot",
-  "gitSha" : "1429902b53bf2950f795fb8a8158b29c8c96e033",
-  "generatedAt" : "2026-10-31T23:53:30.883599300Z",
+  "gitSha" : "0516d3f5b0dcb35812cd3a23a3172612ca6e2735",
+  "generatedAt" : "2026-12-01T14:14:50.176435800Z",
   "canDevices" : [ {
     "name" : "DriveSubsystem/RearRightDrive/Drive",
     "bus" : "rio",
@@ -129,7 +129,7 @@
   "pwm" : [ ],
   "additionalPdh" : { },
   "powerSources" : {
-    "NONE" : [ "FrontOrangePi", "Orin_Nano", "BackOrangePi", "EthernetSwitch" ],
+    "NONE" : [ "EthernetSwitch", "BackOrangePi", "FrontOrangePi", "Orin_Nano" ],
     "VRM1_12V_2A" : [ "FrontBuckBoost_Pwr" ],
     "VRM1_12V_2B" : [ "BackBuckBoost_Pwr" ],
     "VRM1_12V_500MA" : [ "FrontBuckBoost_Fan" ],
