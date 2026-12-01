@@ -1,0 +1,23 @@
+{
+  "gitSha": "174116e1a6c451a18c7734734fdf3761cd1004ba",
+  "branch": "main",
+  "generatedAt": "2026-12-01T14:20:27.565752Z",
+  "contracts": [
+    {
+      "name": "Competition",
+      "file": "Competition.json"
+    },
+    {
+      "name": "2025",
+      "file": "2025.json"
+    },
+    {
+      "name": "2023",
+      "file": "2023.json"
+    },
+    {
+      "name": "Robox",
+      "file": "Robox.json"
+    }
+  ]
+}
