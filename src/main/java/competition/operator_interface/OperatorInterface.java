@@ -18,10 +18,12 @@ import xbot.common.properties.PropertyFactory;
 public class OperatorInterface {
     public XXboxController driverGamepad;
     public XXboxController operatorGamepad;
+    public XXboxController demoGamepad;
     public XXboxController setupDebugGamepad;
 
     final DoubleProperty driverDeadband;
     final DoubleProperty operatorDeadband;
+    final DoubleProperty demoDrivePowerScale;
 
     @Inject
     public OperatorInterface(XXboxControllerFactory controllerFactory, RobotAssertionManager assertionManager,
@@ -38,10 +40,15 @@ public class OperatorInterface {
         setupDebugGamepad.setLeftInversion(false,true);
         setupDebugGamepad.setRightInversion(true,true);
 
+        demoGamepad = controllerFactory.create(3);
+        demoGamepad.setLeftInversion(false,true);
+        demoGamepad.setRightInversion(true,true);
+
         pf.setPrefix("OperatorInterface");
         pf.setDefaultLevel(Property.PropertyLevel.Debug);
         driverDeadband = pf.createPersistentProperty("Driver Deadband", 0.12);
         operatorDeadband = pf.createPersistentProperty("Operator Deadband", 0.15);
+        demoDrivePowerScale = pf.createPersistentProperty("Demo Drive Power Scale", 0.4);
     }
 
     public double getDriverGamepadTypicalDeadband() {
@@ -50,6 +57,21 @@ public class OperatorInterface {
 
     public double getOperatorGamepadTypicalDeadband() {
         return operatorDeadband.get();
+    }
+
+    private static boolean isDriving(XXboxController gamepad) {
+        return gamepad.getLeftVector().getNorm() > 0.15
+                || gamepad.getRightVector().getNorm() > 0.15
+                || gamepad.getLeftTrigger() > 0.05
+                || gamepad.getRightTrigger() > 0.05;
+    }
+
+    public XXboxController getActiveDriveGamepad() {
+        return isDriving(driverGamepad) ? driverGamepad : demoGamepad;
+    }
+
+    public double getDrivePowerScale() {
+        return !isDriving(driverGamepad) && isDriving(demoGamepad) ? demoDrivePowerScale.get() : 1.0;
     }
 
     public void periodic() {
