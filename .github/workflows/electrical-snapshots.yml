@@ -9,7 +9,7 @@ name: Electrical snapshots
 
 on:
   push:
-    branches: [main, ElectricalWeb]
+    branches: [main]
     paths:
       - "src/main/java/competition/electrical_contract/**"
       - "src/main/java/electrical/report/**"

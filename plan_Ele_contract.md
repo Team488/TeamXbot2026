@@ -367,7 +367,6 @@ a hardware choice for Electrical before the 2027 contract is written.
 
 | Item | Owner | Phase | Notes |
 | --- | --- | --- | --- |
-| Point `snapshotSources` at the `main` folder once `ElectricalWeb` is merged (§12.3) | Programming | 3 | One line in `infra/cdk.json`, then `cdk deploy` |
 | Copy a robot's wiring from an older repo's copy when it first appears in a new repo (§3.1) | Programming | 2027 prep | Today the new copy is seeded from that repo's Java, and Electrical re-checks it |
 | GitHub Action that runs `cdk deploy` on push to `electrical-contract-web` `main` | Programming | 3 | The OIDC deploy role `electrical-contract-github-deploy` already exists |
 | Nightly JSON backup of the data, committed to git | Programming | 3 | DynamoDB point-in-time recovery (35 days) already covers restores |
@@ -401,6 +400,9 @@ The one-page summary for mentors and new programmers (where things live, what's
 unfinished, what to check when something breaks) is `electrical-contract-web/HANDOFF.md`.
 
 ### 12.1 Students and mentors: use it
+
+The full guide for the electrical team is `electrical-contract-web/ELECTRICAL-GUIDE.md`
+(the **Help** link on the site). In short:
 
 1. Open https://team488.github.io/electrical-contract-web/ on any device.
 2. To edit, click **Log in to edit** and enter your name and the team passcode.
@@ -437,9 +439,8 @@ Merge it to `main`. That's all:
 
 - **Source branch:** the API reads the folders listed in `snapshotSources`
   (comma-separated, one per season repo) in `electrical-contract-web/infra/cdk.json`.
-  Until the `ElectricalWeb` branch is merged, TeamXbot2026's entry is the
-  `ElectricalWeb` folder. After the merge, change it to `.../main` and run
-  `cdk deploy`.
+  TeamXbot2026's entry is its `main` folder (since 2026-12-01, when #432 merged).
+  After changing the list, run `cdk deploy`.
 - **Re-run without a code change:** Actions → Electrical snapshots → **Run workflow**.
   This works once the workflow is on `main`.
 - **Manual import** (local testing, or if GitHub is down):
@@ -512,7 +513,7 @@ split so that every new season repo gets it without copying code:
 | CAN bus names | Hard-coded: `Canivore` and `rio` | Taken from each device's `CANBusId`: `can_s0`–`can_s4` (SystemCore) and `Canivore` |
 | Writing every robot | Workflow loops over a list of robots, then builds `index.json` with Python | `--all -d DIR` writes every robot plus `index.json` |
 | `PDHPort` with PDH00–23 | Local copy in this repo (the 2026 library build stops at PDH19) | In the library since SeriouslyCommonLib #653; no copy needed |
-| Workflow | `.github/workflows/electrical-snapshots.yml` here, Windows runner, also runs on `ElectricalWeb` | Same file in FRCRobotTemplate, Ubuntu runner, JDK 25, `main` only |
+| Workflow | `.github/workflows/electrical-snapshots.yml` here, Windows runner | Same file in FRCRobotTemplate, Ubuntu runner, JDK 25, `main` only |
 | Tests | None | 8 unit tests in the library (`ElectricalReportTest`) |
 
 **JSON output is unchanged.** The web API imports 2026 and 2027 snapshots the same
@@ -619,6 +620,9 @@ Checked on 2026-11-03, with JDK 25.
    snapshots* workflow ran on the merge and published all 4 robots to the template's
    `electrical-snapshots` branch (folder `main`). The site doesn't read the template's
    snapshots; only season repos go in `snapshotSources`.
+4. **Done:** TeamXbot2026 #432 is merged (`174116e`, 2026-12-01, approved by
+   aschokking). The site now reads TeamXbot2026's `main` snapshot folder, and the
+   `ElectricalWeb` branch is deleted.
 
 ### 13.6 Starting the 2027 season repo
 
