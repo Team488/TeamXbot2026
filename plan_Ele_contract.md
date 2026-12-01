@@ -401,6 +401,9 @@ unfinished, what to check when something breaks) is `electrical-contract-web/HAN
 
 ### 12.1 Students and mentors: use it
 
+The full guide for the electrical team is `electrical-contract-web/ELECTRICAL-GUIDE.md`
+(the **Help** link on the site). In short:
+
 1. Open https://team488.github.io/electrical-contract-web/ on any device.
 2. To edit, click **Log in to edit** and enter your name and the team passcode.
 3. Before an event, use **Print / PDF** to save the report.
