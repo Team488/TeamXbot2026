@@ -2,9 +2,29 @@
   "source" : "competition.electrical_contract.RoboxContract",
   "contractName" : "Robox",
   "robotName" : "Robox",
-  "gitSha" : "174116e1a6c451a18c7734734fdf3761cd1004ba",
-  "generatedAt" : "2026-12-01T14:20:26.459792900Z",
+  "gitSha" : "e76b3bb4d9b02fa0c3ca2e47a0b479460a5d8487",
+  "generatedAt" : "2026-12-12T17:13:27.151304800Z",
   "canDevices" : [ {
+    "name" : "ShooterMiddleMotor",
+    "bus" : "rio",
+    "canId" : 23,
+    "type" : "TalonFx",
+    "kind" : "motor",
+    "pdhPort" : "PDH03",
+    "powerFrom" : null,
+    "busPosition" : null,
+    "definedIn" : "GeneralContract"
+  }, {
+    "name" : "ShooterRightMotor",
+    "bus" : "rio",
+    "canId" : 24,
+    "type" : "TalonFx",
+    "kind" : "motor",
+    "pdhPort" : "PDH04",
+    "powerFrom" : null,
+    "busPosition" : null,
+    "definedIn" : "GeneralContract"
+  }, {
     "name" : "ShooterMotor",
     "bus" : "rio",
     "canId" : 32,
@@ -15,28 +35,8 @@
     "busPosition" : null,
     "definedIn" : "RoboxContract"
   }, {
-    "name" : "ShooterMiddleMotor",
-    "bus" : "Canivore",
-    "canId" : 23,
-    "type" : "TalonFx",
-    "kind" : "motor",
-    "pdhPort" : "PDH03",
-    "powerFrom" : null,
-    "busPosition" : null,
-    "definedIn" : "GeneralContract"
-  }, {
-    "name" : "ShooterRightMotor",
-    "bus" : "Canivore",
-    "canId" : 24,
-    "type" : "TalonFx",
-    "kind" : "motor",
-    "pdhPort" : "PDH04",
-    "powerFrom" : null,
-    "busPosition" : null,
-    "definedIn" : "GeneralContract"
-  }, {
     "name" : "FuelIntakeMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 32,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -46,7 +46,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "HopperRoller",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 33,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -56,7 +56,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "IntakeDeployMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 34,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -66,7 +66,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "ShooterFeederMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 37,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -76,7 +76,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "Pigeon2.0",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 56,
     "type" : "Sensor",
     "kind" : "can_sensor",
@@ -86,7 +86,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "CANdle",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 57,
     "type" : "Sensor",
     "kind" : "can_sensor",
@@ -96,7 +96,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "IntakeDeployAbsoluteEncoderReady",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 58,
     "type" : "CANCoder",
     "kind" : "can_sensor",
@@ -119,7 +119,7 @@
   } ],
   "additionalPdh" : { },
   "powerSources" : {
-    "NONE" : [ "FrontOrangePi", "BackOrangePi", "EthernetSwitch", "Orin_Nano" ],
+    "NONE" : [ "Orin_Nano", "EthernetSwitch", "FrontOrangePi", "BackOrangePi" ],
     "PDH03" : [ "ShooterMiddleMotor" ],
     "PDH04" : [ "ShooterRightMotor" ],
     "PDH12" : [ "FuelIntakeMotor" ],
@@ -137,6 +137,6 @@
   },
   "powerBranches" : { },
   "canOrder" : [ ],
-  "warnings" : [ "ShooterMotor (ID 32 on CANBusId[id=rio])", "CANdle (ID 57 on CANBusId[id=*])", "Pigeon2.0 (ID 56 on CANBusId[id=*])", "IntakeDeployAbsoluteEncoderReady (ID 58 on CANBusId[id=*])", "ShooterMiddleMotor (ID 23 on CANBusId[id=*])", "ShooterRightMotor (ID 24 on CANBusId[id=*])", "HopperRoller (ID 33 on CANBusId[id=*])", "IntakeDeployMotor (ID 34 on CANBusId[id=*])", "ShooterFeederMotor (ID 37 on CANBusId[id=*])", "FuelIntakeMotor (ID 32 on CANBusId[id=*])" ],
+  "warnings" : [ "ShooterMotor (ID 32 on CANBusId[id=rio])", "CANdle (ID 57 on CANBusId[id=rio])", "Pigeon2.0 (ID 56 on CANBusId[id=rio])", "IntakeDeployMotor (ID 34 on CANBusId[id=rio])", "ShooterFeederMotor (ID 37 on CANBusId[id=rio])", "ShooterRightMotor (ID 24 on CANBusId[id=rio])", "IntakeDeployAbsoluteEncoderReady (ID 58 on CANBusId[id=rio])", "HopperRoller (ID 33 on CANBusId[id=rio])", "ShooterMiddleMotor (ID 23 on CANBusId[id=rio])", "FuelIntakeMotor (ID 32 on CANBusId[id=rio])" ],
   "disabled" : [ "ClimberMotorLeft", "ClimberMotorRight", "ClimberSensor", "DriveSubsystem/FrontLeftDrive/Drive", "DriveSubsystem/FrontLeftDrive/Steering", "DriveSubsystem/FrontLeftDrive/SteeringEncoder", "DriveSubsystem/FrontRightDrive/Drive", "DriveSubsystem/FrontRightDrive/Steering", "DriveSubsystem/FrontRightDrive/SteeringEncoder", "DriveSubsystem/RearLeftDrive/Drive", "DriveSubsystem/RearLeftDrive/Steering", "DriveSubsystem/RearLeftDrive/SteeringEncoder", "DriveSubsystem/RearRightDrive/Drive", "DriveSubsystem/RearRightDrive/Steering", "DriveSubsystem/RearRightDrive/SteeringEncoder" ]
 }

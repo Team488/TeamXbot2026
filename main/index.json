@@ -1,7 +1,7 @@
 {
-  "gitSha": "174116e1a6c451a18c7734734fdf3761cd1004ba",
+  "gitSha": "e76b3bb4d9b02fa0c3ca2e47a0b479460a5d8487",
   "branch": "main",
-  "generatedAt": "2026-12-01T14:20:27.565752Z",
+  "generatedAt": "2026-12-12T17:13:28.336869Z",
   "contracts": [
     {
       "name": "Competition",

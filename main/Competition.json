@@ -2,11 +2,11 @@
   "source" : "competition.electrical_contract.Contract2026",
   "contractName" : "Competition",
   "robotName" : "2026 Competition",
-  "gitSha" : "174116e1a6c451a18c7734734fdf3761cd1004ba",
-  "generatedAt" : "2026-12-01T14:20:10.112451400Z",
+  "gitSha" : "e76b3bb4d9b02fa0c3ca2e47a0b479460a5d8487",
+  "generatedAt" : "2026-12-12T17:13:20.063383300Z",
   "canDevices" : [ {
     "name" : "DriveSubsystem/RearRightDrive/Drive",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 20,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -16,7 +16,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/RearRightDrive/Steering",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 21,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -26,7 +26,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "ShooterLeftMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 22,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -36,7 +36,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "ShooterMiddleMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 23,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -46,7 +46,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "ShooterRightMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 24,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -56,7 +56,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "DriveSubsystem/RearLeftDrive/Drive",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 28,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -66,7 +66,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/RearLeftDrive/Steering",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 29,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -76,7 +76,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/FrontLeftDrive/Drive",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 30,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -86,7 +86,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/FrontLeftDrive/Steering",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 31,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -96,7 +96,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "FuelIntakeMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 32,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -106,7 +106,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "HopperRoller",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 33,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -116,7 +116,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "IntakeDeployMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 34,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -126,7 +126,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "ShooterFeederMotor",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 37,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -136,7 +136,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "DriveSubsystem/FrontRightDrive/Drive",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 38,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -146,7 +146,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/FrontRightDrive/Steering",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 39,
     "type" : "TalonFx",
     "kind" : "motor",
@@ -156,7 +156,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/RearRightDrive/SteeringEncoder",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 51,
     "type" : "CANCoder",
     "kind" : "can_sensor",
@@ -166,7 +166,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/RearLeftDrive/SteeringEncoder",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 52,
     "type" : "CANCoder",
     "kind" : "can_sensor",
@@ -176,7 +176,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/FrontLeftDrive/SteeringEncoder",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 53,
     "type" : "CANCoder",
     "kind" : "can_sensor",
@@ -186,7 +186,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "DriveSubsystem/FrontRightDrive/SteeringEncoder",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 54,
     "type" : "CANCoder",
     "kind" : "can_sensor",
@@ -196,7 +196,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "Pigeon2.0",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 56,
     "type" : "Sensor",
     "kind" : "can_sensor",
@@ -206,7 +206,7 @@
     "definedIn" : "Contract2026"
   }, {
     "name" : "CANdle",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 57,
     "type" : "Sensor",
     "kind" : "can_sensor",
@@ -216,7 +216,7 @@
     "definedIn" : "GeneralContract"
   }, {
     "name" : "IntakeDeployAbsoluteEncoderReady",
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 58,
     "type" : "CANCoder",
     "kind" : "can_sensor",
@@ -247,7 +247,7 @@
     "PDH23" : [ "Pigeon" ]
   },
   "powerSources" : {
-    "NONE" : [ "FrontOrangePi", "Orin_Nano", "BackOrangePi", "EthernetSwitch" ],
+    "NONE" : [ "EthernetSwitch", "BackOrangePi", "Orin_Nano", "FrontOrangePi" ],
     "PDH00" : [ "DriveSubsystem/RearRightDrive/Drive" ],
     "PDH01" : [ "DriveSubsystem/RearRightDrive/Steering" ],
     "PDH02" : [ "ShooterLeftMotor" ],
@@ -279,127 +279,127 @@
     "FrontBuck_Pwr" : [ "FrontOrangePi" ]
   },
   "canOrder" : [ {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 30,
     "deviceName" : "FrontLeftDrive/Drive",
     "busPosition" : 1
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 53,
     "deviceName" : "FrontLeftDrive/SteeringEncoder",
     "busPosition" : 2
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 31,
     "deviceName" : "FrontLeftDrive/Steering",
     "busPosition" : 3
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 29,
     "deviceName" : "RearLeftDrive/Steering",
     "busPosition" : 4
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 52,
     "deviceName" : "RearLeftDrive/SteeringEncoder",
     "busPosition" : 5
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 28,
     "deviceName" : "RearLeftDrive/Drive",
     "busPosition" : 6
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 20,
     "deviceName" : "RearRightDrive/Drive",
     "busPosition" : 7
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 51,
     "deviceName" : "RearRightDrive/SteeringEncoder",
     "busPosition" : 8
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 21,
     "deviceName" : "RearRightDrive/Steering",
     "busPosition" : 9
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 39,
     "deviceName" : "FrontRightDrive/Steering",
     "busPosition" : 10
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 54,
     "deviceName" : "FrontRightDrive/SteeringEncoder",
     "busPosition" : 11
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 38,
     "deviceName" : "FrontRightDrive/Drive",
     "busPosition" : 12
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 56,
     "deviceName" : "Pigeon",
     "busPosition" : 13
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 57,
     "deviceName" : "CANdle",
     "busPosition" : 14
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 58,
     "deviceName" : "IntakeDeployAbsoluteEncoderReady",
     "busPosition" : 15
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 34,
     "deviceName" : "IntakeDeployMotor",
     "busPosition" : 16
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 32,
     "deviceName" : "FuelIntakeMotor",
     "busPosition" : 17
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 33,
     "deviceName" : "HopperRoller",
     "busPosition" : 18
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 37,
     "deviceName" : "ShooterFeederMotor",
     "busPosition" : 19
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 25,
     "deviceName" : "ClimberMotorLeft",
     "busPosition" : 20
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 22,
     "deviceName" : "ShooterLeftMotor",
     "busPosition" : 21
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 23,
     "deviceName" : "ShooterMiddleMotor",
     "busPosition" : 22
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 59,
     "deviceName" : "ClimberAbsoluteEncoderReady",
     "busPosition" : 23
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 24,
     "deviceName" : "ShooterRightMotor",
     "busPosition" : 24
   }, {
-    "bus" : "Canivore",
+    "bus" : "rio",
     "canId" : 26,
     "deviceName" : "ClimberMotorRight",
     "busPosition" : 25
