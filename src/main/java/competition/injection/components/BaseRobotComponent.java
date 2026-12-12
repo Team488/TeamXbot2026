@@ -4,6 +4,7 @@ import competition.operator_interface.OperatorCommandMap;
 import competition.operator_interface.OperatorInterface;
 import competition.simulation.BaseSimulator;
 import competition.subsystems.SubsystemDefaultCommandMap;
+import competition.subsystems.UnusedPigeonStatusPolicy;
 import competition.subsystems.climber.ClimberSubsystem;
 import competition.subsystems.collector_intake.CollectorSubsystem;
 import competition.subsystems.hood.HoodSubsystem;
@@ -26,6 +27,8 @@ import competition.subsystems.vision.AprilTagVisionSubsystemExtended;
 import xbot.common.subsystems.pose.GameField;
 
 public abstract class BaseRobotComponent extends BaseComponent {
+    public abstract UnusedPigeonStatusPolicy unusedPigeonStatusPolicy();
+
     public abstract SubsystemDefaultCommandMap subsystemDefaultCommandMap();
 
     public abstract OperatorCommandMap operatorCommandMap();

@@ -70,6 +70,9 @@ public class Robot extends BaseRobot {
         getInjectorComponent().superstructureMechanismSubsystem();
 
         CommandScheduler.getInstance().schedule(getInjectorComponent().gamepadRumbleCommand());
+        if (BaseRobot.isReal()) {
+            getInjectorComponent().unusedPigeonStatusPolicy();
+        }
     }
 
     protected BaseRobotComponent createDaggerComponent() {
