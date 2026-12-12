@@ -3,6 +3,7 @@ package competition.subsystems.drive;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import competition.subsystems.MotorStatusPolicy;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -53,6 +54,12 @@ public class DriveSubsystem extends BaseSwerveDriveSubsystem implements DataFram
 
         super(pidFactory, pf, frontLeftSwerve, frontRightSwerve, rearLeftSwerve, rearRightSwerve);
         log.info("Creating DriveSubsystem");
+        forEachSwerveModule(module -> {
+            module.getDriveSubsystem().getMotorController()
+                    .ifPresent(motor -> MotorStatusPolicy.configure(motor, MotorStatusPolicy.Usage.CONTROL_FEEDBACK));
+            module.getSteeringSubsystem().getMotorController()
+                    .ifPresent(motor -> MotorStatusPolicy.configure(motor, MotorStatusPolicy.Usage.CONTROL_FEEDBACK));
+        });
 
         pf.setPrefix(this.getPrefix());
         pf.setDefaultLevel(Property.PropertyLevel.Important);

@@ -2,6 +2,7 @@ package competition.subsystems.shooter_feeder;
 
 import competition.electrical_contract.ElectricalContract;
 import competition.electrical_contract.Hardware;
+import competition.subsystems.MotorStatusPolicy;
 import edu.wpi.first.units.measure.Current;
 import xbot.common.command.BaseSubsystem;
 import javax.inject.Inject;
@@ -51,6 +52,7 @@ public class ShooterFeederSubsystem extends BaseSubsystem {
                     Seconds.of(voltageRampTime.get()),
                     Seconds.of(voltageRampTime.get()));
             this.registerDataFrameRefreshable(shooterFeederMotor);
+            MotorStatusPolicy.configure(shooterFeederMotor, MotorStatusPolicy.Usage.CURRENT_FEEDBACK);
         } else {
             this.shooterFeederMotor = null;
         }

@@ -2,6 +2,7 @@ package competition.subsystems.hopper_roller;
 
 import competition.electrical_contract.ElectricalContract;
 import competition.electrical_contract.Hardware;
+import competition.subsystems.MotorStatusPolicy;
 import edu.wpi.first.wpilibj2.command.Command;
 import xbot.common.command.BaseSubsystem;
 import xbot.common.command.NamedRunCommand;
@@ -58,6 +59,7 @@ public class HopperRollerSubsystem extends BaseSubsystem {
                     Seconds.of(voltageRampTime.get()),
                     Seconds.of(voltageRampTime.get()));
             this.registerDataFrameRefreshable(hopperRollerMotor);
+            MotorStatusPolicy.configure(hopperRollerMotor, MotorStatusPolicy.Usage.TELEMETRY);
         } else {
             this.hopperRollerMotor = null;
         }

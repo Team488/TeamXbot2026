@@ -2,6 +2,7 @@ package competition.subsystems.intake_deploy;
 
 import competition.electrical_contract.ElectricalContract;
 import competition.electrical_contract.Hardware;
+import competition.subsystems.MotorStatusPolicy;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -67,6 +68,7 @@ public class IntakeDeploySubsystem extends BaseSetpointSubsystem<Angle,Double>  
                     Seconds.of(voltageRampTime.get()),
                     Seconds.of(voltageRampTime.get()));
             this.registerDataFrameRefreshable(this.intakeDeployMotor);
+            MotorStatusPolicy.configure(intakeDeployMotor, MotorStatusPolicy.Usage.CURRENT_FEEDBACK);
         } else {
             this.intakeDeployMotor = null;
         }
