@@ -18,23 +18,29 @@ import xbot.common.properties.PropertyFactory;
 public class OperatorInterface {
     public XXboxController driverGamepad;
     public XXboxController operatorGamepad;
+    public XXboxController demoGamepad;
     public XXboxController setupDebugGamepad;
 
     final DoubleProperty driverDeadband;
     final DoubleProperty operatorDeadband;
+    final DoubleProperty demoDrivePowerScale;
 
     @Inject
     public OperatorInterface(XXboxControllerFactory controllerFactory, RobotAssertionManager assertionManager,
                              PropertyFactory pf) {
-        driverGamepad = controllerFactory.create(0);
+        demoGamepad = controllerFactory.create(0);
+        demoGamepad.setLeftInversion(false,true);
+        demoGamepad.setRightInversion(true,true);
+
+        driverGamepad = controllerFactory.create(1);
         driverGamepad.setLeftInversion(false, true);
         driverGamepad.setRightInversion(true, true);
 
-        operatorGamepad = controllerFactory.create(1);
+        operatorGamepad = controllerFactory.create(2);
         operatorGamepad.setLeftInversion(false,true);
         operatorGamepad.setRightInversion(true,true);
 
-        setupDebugGamepad = controllerFactory.create(2);
+        setupDebugGamepad = controllerFactory.create(3);
         setupDebugGamepad.setLeftInversion(false,true);
         setupDebugGamepad.setRightInversion(true,true);
 
@@ -42,6 +48,7 @@ public class OperatorInterface {
         pf.setDefaultLevel(Property.PropertyLevel.Debug);
         driverDeadband = pf.createPersistentProperty("Driver Deadband", 0.12);
         operatorDeadband = pf.createPersistentProperty("Operator Deadband", 0.15);
+        demoDrivePowerScale = pf.createPersistentProperty("Demo Drive Power Scale", 0.4);
     }
 
     public double getDriverGamepadTypicalDeadband() {
@@ -50,6 +57,21 @@ public class OperatorInterface {
 
     public double getOperatorGamepadTypicalDeadband() {
         return operatorDeadband.get();
+    }
+
+    private static boolean isDriving(XXboxController gamepad) {
+        return gamepad.getLeftVector().getNorm() > 0.15
+                || gamepad.getRightVector().getNorm() > 0.15
+                || gamepad.getLeftTrigger() > 0.05
+                || gamepad.getRightTrigger() > 0.05;
+    }
+
+    public XXboxController getActiveDriveGamepad() {
+        return isDriving(driverGamepad) ? driverGamepad : demoGamepad;
+    }
+
+    public double getDrivePowerScale() {
+        return !isDriving(driverGamepad) && isDriving(demoGamepad) ? demoDrivePowerScale.get() : 1.0;
     }
 
     public void periodic() {
