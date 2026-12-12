@@ -2,6 +2,7 @@ package competition.subsystems.collector_intake;
 
 import competition.electrical_contract.ElectricalContract;
 import competition.electrical_contract.Hardware;
+import competition.subsystems.MotorStatusPolicy;
 import xbot.common.command.BaseSubsystem;
 import xbot.common.controls.actuators.XCANMotorController;
 import xbot.common.controls.actuators.XCANMotorControllerPIDProperties;
@@ -50,6 +51,7 @@ public class CollectorSubsystem extends BaseSubsystem {
                     collectorMotorDefaultPIDProperties
             );
             this.registerDataFrameRefreshable(collectorMotor);
+            MotorStatusPolicy.configure(collectorMotor, MotorStatusPolicy.Usage.TELEMETRY);
         } else {
             this.collectorMotor = null;
         }
