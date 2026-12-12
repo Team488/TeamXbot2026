@@ -19,16 +19,18 @@ import competition.auto.vision.ShootFromTrenchThenMoveToNeutralCommand;
 import competition.command_groups.HopperAndIntakeCommandGroup;
 import competition.command_groups.HopperAndIntakeEjectCommandGroup;
 import competition.command_groups.IntakeSlowlyAndFireWhenReady;
+import competition.command_groups.PrepareAndFireFromNearCommandGroup;
 import competition.command_groups.PrepareToShootCommandGroup;
 import competition.simulation.commands.ResetSimulatedPoseCommand;
 import competition.subsystems.collector_intake.commands.CollectorEjectCommand;
 import competition.subsystems.collector_intake.commands.CollectorIntakeCommand;
+import competition.subsystems.drive.commands.DebugSwerveModuleCommand;
 import competition.subsystems.drive.commands.DriveToOutpostCommand;
 import competition.subsystems.drive.commands.PrecisionModeCommand;
 import competition.subsystems.drive.commands.RotateToHubCommand;
+import competition.subsystems.drive.commands.SwerveDriveWithJoysticksCommand;
 import competition.subsystems.drive.commands.XPositionCommand;
 import competition.subsystems.hood.HoodSubsystem;
-import competition.subsystems.hood.commands.DropHoodForTrenchCommand;
 import competition.subsystems.hopper_roller.HopperRollerSubsystem;
 import competition.subsystems.intake_deploy.commands.IntakeDeployExtendCommand;
 import competition.subsystems.intake_deploy.commands.IntakeDeployClosingAndOscillatingForShootingCommand;
@@ -42,6 +44,7 @@ import competition.subsystems.shooter.commands.TrimShooterVelocityUp;
 import competition.subsystems.shooter_feeder.commands.ShooterFeederFire;
 import xbot.common.controls.sensors.XXboxController;
 import xbot.common.subsystems.autonomous.SetAutonomousCommand;
+import xbot.common.subsystems.drive.swerve.commands.ChangeActiveSwerveModuleCommand;
 import xbot.common.subsystems.pose.commands.SetRobotHeadingCommand;
 
 /**
@@ -67,15 +70,17 @@ public class OperatorCommandMap {
     @Inject
     public void setupDriveCommands(OperatorInterface operatorInterface,
                                    SetRobotHeadingCommand resetHeading,
-                                   DropHoodForTrenchCommand dropHoodForTrenchCommand,
                                    RotateToHubCommand rotateToHubCommand,
                                    XPositionCommand xPositionCommand,
                                    DriveThroughAllianceTrenchCommand driveThroughAllianceTrenchCommand,
                                    IntakeSlowlyAndFireWhenReady intakeSlowlyAndFireWhenReady,
                                    PrecisionModeCommand precisionModeCommand,
-                                   AimAndShootFromHereCommand aimAndShootFromHereCommand
+                                   AimAndShootFromHereCommand aimAndShootFromHereCommand    //,
+                                   //ChangeActiveSwerveModuleCommand changeActiveModule,
+                                   //DebugSwerveModuleCommand debugModule,
+                                   //SwerveDriveWithJoysticksCommand typicalSwerveDrive
     ) {
-        operatorInterface.driverGamepad.getPovIfAvailable(0).onTrue(driveThroughAllianceTrenchCommand);
+        //operatorInterface.driverGamepad.getPovIfAvailable(0).onTrue(driveThroughAllianceTrenchCommand);
         // operatorInterface.driverGamepad.getPovIfAvailable(180).onTrue(lowPowerModeOffCommand);
         operatorInterface.driverGamepad.getifAvailable(XXboxController.XboxButton.Start).onTrue(resetHeading);
         operatorInterface.driverGamepad.getifAvailable(XXboxController.XboxButton.X).whileTrue(xPositionCommand);
@@ -85,9 +90,9 @@ public class OperatorCommandMap {
         operatorInterface.driverGamepad.getifAvailable(XXboxController.XboxButton.B).whileTrue(aimAndShootFromHereCommand);
 
         // Commenting out so it's not accidentally pressed during a match
-        // operatorInterface.driverGamepad.getPovIfAvailable(0).onTrue(debugModule);
-        // operatorInterface.driverGamepad.getPovIfAvailable(90).onTrue(changeActiveModule);
-        // operatorInterface.driverGamepad.getPovIfAvailable(180).onTrue(typicalSwerveDrive);
+        //operatorInterface.driverGamepad.getPovIfAvailable(0).onTrue(debugModule);
+        //operatorInterface.driverGamepad.getPovIfAvailable(90).onTrue(changeActiveModule);
+        //operatorInterface.driverGamepad.getPovIfAvailable(180).onTrue(typicalSwerveDrive);
     }
 
     @Inject
@@ -162,6 +167,27 @@ public class OperatorCommandMap {
                 .whileTrue(hopperRollerSubsystem.getIntakeCommand());
         operatorInterface.setupDebugGamepad.getPovIfAvailable(90).whileTrue(collectorEjectCommand);
         operatorInterface.setupDebugGamepad.getPovIfAvailable(270).whileTrue(shooterFeederFire);
+    }
+
+    @Inject
+    public void setupDemoCommands(OperatorInterface operatorInterface,
+                                  SetRobotHeadingCommand resetHeading,
+                                  HopperAndIntakeCommandGroup intakeCommand,
+                                  HopperAndIntakeEjectCommandGroup ejectCommand,
+                                  IntakeDeployExtendCommand intakeDeployExtendCommand,
+                                  IntakeDeployRetractCommand intakeDeployRetractCommand,
+                                  PrepareAndFireFromNearCommandGroup prepareAndFireFromNear) {
+        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.Start).onTrue(resetHeading);
+        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.LeftBumper)
+                .whileTrue(intakeDeployExtendCommand);
+        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.RightBumper)
+                .whileTrue(intakeCommand);
+        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.A)
+                .whileTrue(prepareAndFireFromNear);
+
+        var backButton = operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.Back);
+        operatorInterface.demoGamepad.getPovIfAvailable(0).and(backButton).whileTrue(intakeDeployRetractCommand);
+        operatorInterface.demoGamepad.getPovIfAvailable(180).and(backButton).whileTrue(ejectCommand);
     }
 
     @Inject
