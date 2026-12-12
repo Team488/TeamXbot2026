@@ -40,4 +40,20 @@ public class OperatorInterfaceTest extends BaseCompetitionTest {
         driver.setLeftStick(0, 0.5);
         assertEquals(1.0, oi.getDrivePowerScale(), 0.001);
     }
+
+    @Test
+    public void testOperatorOverridesDemoManualIntakeDeploy() {
+        OperatorInterface oi = getInjectorComponent().operatorInterface();
+        var operator = (MockXboxControllerAdapter) oi.operatorGamepad;
+        var demo = (MockXboxControllerAdapter) oi.demoGamepad;
+
+        assertEquals(0.0, oi.getManualIntakeDeployInput(), 0.001);
+
+        demo.setRightStick(0, 0.5);
+        double demoInput = oi.getManualIntakeDeployInput();
+        assertTrue(demoInput != 0);
+
+        operator.setLeftStick(0, -0.5);
+        assertEquals(-demoInput, oi.getManualIntakeDeployInput(), 0.001);
+    }
 }

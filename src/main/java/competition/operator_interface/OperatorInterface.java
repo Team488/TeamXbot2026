@@ -3,6 +3,7 @@ package competition.operator_interface;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import edu.wpi.first.math.MathUtil;
 import xbot.common.controls.sensors.XXboxController;
 import xbot.common.controls.sensors.XXboxController.XXboxControllerFactory;
 import xbot.common.logging.RobotAssertionManager;
@@ -72,6 +73,12 @@ public class OperatorInterface {
 
     public double getDrivePowerScale() {
         return !isDriving(driverGamepad) && isDriving(demoGamepad) ? demoDrivePowerScale.get() : 1.0;
+    }
+
+    public double getManualIntakeDeployInput() {
+        double operatorInput = MathUtil.applyDeadband(operatorGamepad.getLeftStickY(), getOperatorGamepadTypicalDeadband());
+        return operatorInput != 0 ? operatorInput
+                : MathUtil.applyDeadband(demoGamepad.getRightStickY(), getOperatorGamepadTypicalDeadband());
     }
 
     public void periodic() {

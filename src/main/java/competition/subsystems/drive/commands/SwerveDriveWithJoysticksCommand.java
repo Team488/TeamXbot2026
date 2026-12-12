@@ -140,7 +140,7 @@ public class SwerveDriveWithJoysticksCommand extends BaseCommand {
         // Apparently, we need to invert the x input here as it has been inverted for other commands already
         // And of course, we must rotate -90 (similar to how we got raw translation) for default alignment
         Translation2d joystickInput;
-        if (xGyro != null && xGyro.isBroken()){
+        if ((xGyro != null && xGyro.isBroken()) || gamepad == oi.demoGamepad) {
             joystickInput = new Translation2d();
         } else {
             joystickInput = gamepad.getRightVector();

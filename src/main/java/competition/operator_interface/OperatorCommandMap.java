@@ -19,8 +19,8 @@ import competition.auto.vision.ShootFromTrenchThenMoveToNeutralCommand;
 import competition.command_groups.HopperAndIntakeCommandGroup;
 import competition.command_groups.HopperAndIntakeEjectCommandGroup;
 import competition.command_groups.IntakeSlowlyAndFireWhenReady;
-import competition.command_groups.PrepareAndFireFromNearCommandGroup;
 import competition.command_groups.PrepareToShootCommandGroup;
+import competition.command_groups.RunCollectorHopperFeederCommandGroup;
 import competition.simulation.commands.ResetSimulatedPoseCommand;
 import competition.subsystems.collector_intake.commands.CollectorEjectCommand;
 import competition.subsystems.collector_intake.commands.CollectorIntakeCommand;
@@ -174,20 +174,23 @@ public class OperatorCommandMap {
                                   SetRobotHeadingCommand resetHeading,
                                   HopperAndIntakeCommandGroup intakeCommand,
                                   HopperAndIntakeEjectCommandGroup ejectCommand,
+                                  RunCollectorHopperFeederCommandGroup fireCommand,
                                   IntakeDeployExtendCommand intakeDeployExtendCommand,
                                   IntakeDeployRetractCommand intakeDeployRetractCommand,
-                                  PrepareAndFireFromNearCommandGroup prepareAndFireFromNear) {
+                                  PrepareToShootCommandGroup prepareToShootNear) {
+        prepareToShootNear.setPresetLocation(TrajectoriesCalculation.PresetShootingDistance.NEAR);
+
         operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.Start).onTrue(resetHeading);
         operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.LeftBumper)
-                .whileTrue(intakeDeployExtendCommand);
+                .whileTrue(ejectCommand);
         operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.RightBumper)
                 .whileTrue(intakeCommand);
         operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.A)
-                .whileTrue(prepareAndFireFromNear);
-
-        var backButton = operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.Back);
-        operatorInterface.demoGamepad.getPovIfAvailable(0).and(backButton).whileTrue(intakeDeployRetractCommand);
-        operatorInterface.demoGamepad.getPovIfAvailable(180).and(backButton).whileTrue(ejectCommand);
+                .whileTrue(prepareToShootNear);
+        operatorInterface.demoGamepad.getifAvailable(XXboxController.XboxButton.X)
+                .whileTrue(fireCommand);
+        operatorInterface.demoGamepad.getPovIfAvailable(180).whileTrue(intakeDeployExtendCommand);
+        operatorInterface.demoGamepad.getPovIfAvailable(0).whileTrue(intakeDeployRetractCommand);
     }
 
     @Inject
