@@ -2,6 +2,7 @@ package competition.subsystems.climber;
 
 import competition.electrical_contract.ElectricalContract;
 import competition.electrical_contract.Hardware;
+import competition.subsystems.MotorStatusPolicy;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.Command;
 import xbot.common.command.BaseSetpointSubsystem;
@@ -72,12 +73,14 @@ public class ClimberSubsystem extends BaseSetpointSubsystem <Angle, Double> {
                     getPrefix(), "ClimberMotorPID", defaultPIDProperties);
 
             this.registerDataFrameRefreshable(climberMotorLeft);
+            MotorStatusPolicy.configure(climberMotorLeft, MotorStatusPolicy.Usage.CONTROL_FEEDBACK);
 
             this.climberMotorRight = motorFactory.create(
                     electricalContract.getClimberMotorRight(),
                     getPrefix(), "ClimberMotorPID", defaultPIDProperties);
 
             this.registerDataFrameRefreshable(climberMotorRight);
+            MotorStatusPolicy.configure(climberMotorRight, MotorStatusPolicy.Usage.TELEMETRY);
         } else {
             this.climberMotorLeft = null;
             this.climberMotorRight = null;

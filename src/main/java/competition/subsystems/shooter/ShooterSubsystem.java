@@ -2,6 +2,7 @@ package competition.subsystems.shooter;
 
 import competition.electrical_contract.ElectricalContract;
 import competition.electrical_contract.Hardware;
+import competition.subsystems.MotorStatusPolicy;
 import competition.subsystems.shooter.commands.WaitForShooterAtGoalCommand;
 import edu.wpi.first.units.measure.AngularVelocity;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -90,6 +91,7 @@ public class ShooterSubsystem extends BaseSetpointSubsystem<AngularVelocity, Dou
                     Seconds.of(voltageRampTime.get()),
                     Seconds.of(voltageRampTime.get()));
             this.registerDataFrameRefreshable(leftShooterMotor);
+            MotorStatusPolicy.configure(leftShooterMotor, MotorStatusPolicy.Usage.CONTROL_FEEDBACK);
         } else {
             this.leftShooterMotor = null;
         }
@@ -101,6 +103,7 @@ public class ShooterSubsystem extends BaseSetpointSubsystem<AngularVelocity, Dou
                     Seconds.of(voltageRampTime.get()),
                     Seconds.of(voltageRampTime.get()));
             this.registerDataFrameRefreshable(middleShooterMotor);
+            MotorStatusPolicy.configure(middleShooterMotor, MotorStatusPolicy.Usage.CONTROL_FEEDBACK);
         } else {
             this.middleShooterMotor = null;
         }
@@ -112,6 +115,7 @@ public class ShooterSubsystem extends BaseSetpointSubsystem<AngularVelocity, Dou
                     Seconds.of(voltageRampTime.get()),
                     Seconds.of(voltageRampTime.get()));
             this.registerDataFrameRefreshable(rightShooterMotor);
+            MotorStatusPolicy.configure(rightShooterMotor, MotorStatusPolicy.Usage.CONTROL_FEEDBACK);
         } else {
             this.rightShooterMotor = null;
         }
