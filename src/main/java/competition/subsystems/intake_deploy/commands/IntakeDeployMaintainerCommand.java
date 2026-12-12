@@ -2,13 +2,11 @@ package competition.subsystems.intake_deploy.commands;
 
 import competition.operator_interface.OperatorInterface;
 import competition.subsystems.intake_deploy.IntakeDeploySubsystem;
-import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.DriverStation;
 import xbot.common.advantage.AKitLogger;
 import xbot.common.command.BaseMaintainerCommand;
-import xbot.common.controls.sensors.XXboxController;
 import xbot.common.logic.HumanVsMachineDecider;
 import xbot.common.properties.PropertyFactory;
 
@@ -16,8 +14,7 @@ import javax.inject.Inject;
 
 public class IntakeDeployMaintainerCommand extends BaseMaintainerCommand<Angle, Double> {
     private final IntakeDeploySubsystem subsystem;
-    private final XXboxController manualControlGamepad;
-    private final double manualControlDeadband;
+    private final OperatorInterface oi;
 
     @Inject
     public IntakeDeployMaintainerCommand(IntakeDeploySubsystem subsystemToMaintain, PropertyFactory pf,
@@ -26,8 +23,7 @@ public class IntakeDeployMaintainerCommand extends BaseMaintainerCommand<Angle, 
         super(subsystemToMaintain, pf, hvmFactory,5.0,0.05);
         pf.setPrefix(this);
         this.subsystem = subsystemToMaintain;
-        this.manualControlGamepad = oi.operatorGamepad;
-        this.manualControlDeadband = oi.getOperatorGamepadTypicalDeadband();
+        this.oi = oi;
     }
 
     @Override
@@ -47,7 +43,7 @@ public class IntakeDeployMaintainerCommand extends BaseMaintainerCommand<Angle, 
 
     @Override
     protected Double getHumanInput() {
-        var humanInput = MathUtil.applyDeadband(manualControlGamepad.getLeftStickY(), manualControlDeadband);
+        var humanInput = oi.getManualIntakeDeployInput();
         aKitLog.withLogLevel(AKitLogger.LogLevel.DEBUG, () -> {
             aKitLog.record("ManualControlInput", humanInput);
         });
